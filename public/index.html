@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css?family=Silkscreen" rel="stylesheet">
+  <title>Jou-sting!</title>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.181.2/build/three.module.js"
+      }
+    }
+  </script>
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      background-color: black;
+    }
+    canvas {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <div id="Console" style="display: none; position: absolute; bottom: 0; left: 0; width: 100%; height: 150px; background: rgba(0,0,0,0.8); color: white; overflow-y: scroll; font-family: monospace; padding: 10px; z-index: 100;"></div>
+
+  <canvas id="Canvas" style="position: absolute; top: 0; left: 0;"></canvas>
+  
+  <div id="LoadingScreen" style="z-index: 1000; position: absolute; inset: 0; background-color: black; width: 100vw; height: 100vh; display: block;">
+    <h1 style="color: white; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);">One sec...</h1>
+    <p style="color: gray; position: absolute; top: 56%; left: 50%; transform: translate(-50%, -50%);">(Loading)</p>
+  </div>
+  <script>
+    window.addEventListener("DOMContentLoaded", () => {
+      const LoadScreen = document.getElementById("LoadingScreen");
+      setTimeout(() => {
+        LoadScreen.style.display = "none";
+      }, 100);
+    });
+  </script>
+  <script src="main.js" type="module"></script>
+  <script src="userInputManager.js" type="module"></script>
+  <script src="consoleManager.js" type="module"></script>
+  <script src="canvasManager.js" type="module"></script>
+  
+  <script src="scenes/mainMenuScene.js" type="module"></script>
+</body>
+</html>
